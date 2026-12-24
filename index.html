@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Chrismas, My Love</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-top: #140812;
+      --bg-mid: #2b0f1d;
+      --bg-bot: #0b1d1c;
+      --rose: #ff4d79;
+      --gold: #ffd166;
+      --cream: #fff6f8;
+      --glass: rgba(255, 244, 247, 0.09);
+      --border: rgba(255, 225, 232, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 77, 121, 0.28), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(255, 209, 102, 0.2), transparent 45%),
+        linear-gradient(155deg, var(--bg-top), var(--bg-mid), var(--bg-bot));
+      padding: 24px;
+      position: relative;
+    }
+
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 12px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .bulb {
+      width: 11px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 10px;
+      position: relative;
+      animation: twinkle 2.2s ease-in-out infinite alternate;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: 1.5px;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.35);
+      transform: translateX(-50%);
+    }
+
+    .bulb:nth-child(3n+1) { background: #ff5e7e; box-shadow: 0 0 14px #ff5e7e; }
+    .bulb:nth-child(3n+2) { background: #ffd166; box-shadow: 0 0 14px #ffd166; animation-delay: -0.8s; }
+    .bulb:nth-child(3n)   { background: #72efdd; box-shadow: 0 0 14px #72efdd; animation-delay: -1.5s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 440px;
+      padding: 38px 30px 32px;
+      border-radius: 30px;
+      text-align: center;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.55), inset 0 0 35px rgba(255, 77, 121, 0.08);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .heart-wrap {
+      position: relative;
+      width: 104px;
+      height: 96px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .heart-halo {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 77, 121, 0.55), transparent 70%);
+      animation: pulseHalo 1.6s ease-in-out infinite;
+    }
+
+    .heart {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(145deg, #ff85a1, #ff2a5f);
+      transform: rotate(-45deg);
+      border-radius: 10px 0 0 0;
+      box-shadow: 0 0 28px rgba(255, 42, 95, 0.75);
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .heart::before {
+      top: -27px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 27px;
+      top: 0;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: rotate(-45deg) scale(1); }
+      18% { transform: rotate(-45deg) scale(1.16); }
+      34% { transform: rotate(-45deg) scale(0.98); }
+      52% { transform: rotate(-45deg) scale(1.12); }
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(0.88); opacity: 0.55; }
+      30% { transform: scale(1.16); opacity: 0.95; }
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.35rem;
+      line-height: 1.08;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-shadow: 0 6px 24px rgba(255, 77, 121, 0.35);
+    }
+
+    .wish {
+      font-size: 1rem;
+      line-height: 1.72;
+      color: rgba(255, 246, 248, 0.88);
+      min-height: 86px;
+      margin-bottom: 24px;
+      transition: opacity 0.25s ease;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--cream);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.25s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-love {
+      background: linear-gradient(135deg, #ff4d79, #ff85a1);
+      border: none;
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(255, 77, 121, 0.45);
+    }
+
+    .counter {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: rgba(255, 225, 232, 0.72);
+    }
+
+    .pop-heart {
+      position: fixed;
+      font-size: 1.3rem;
+      pointer-events: none;
+      z-index: 5;
+      animation: floatUp 1.35s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 0) scale(0.7); opacity: 1; }
+      100% { transform: translate(-50%, -110px) scale(1.45); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+    <div class="lights" id="lights"></div>
+    <canvas id="snow"></canvas>
+
+    <main class="card">
+        <span class="tag">* Christmas Eve . Forever Yours</span>
+
+        <div class="heart-wrap" id="heartBtn" title="Click to send love">
+  <div class="heart-halo"></div>
+  <div class="heart"></div>
+</div>
+
+<h1>Merry Christmas,<br />My Favorite Person</h1>
+<p class="wish" id="wishText">
+  Outside the snow is falling, and inside my favorite place in the whole world is still right next to you. Thank you for making every single day feel warm.
+</p>
+
+<div class="actions">
+  <button class="btn-love" id="sendLove" type="button">Send a Hug ♥</button>
+  <button id="nextWish" type="button">Next Wish</button>
+</div>
+
+<div class="counter" id="loveCount">Love sent: 0 ♥</div>
+    </main>
+</body>
+</html>
